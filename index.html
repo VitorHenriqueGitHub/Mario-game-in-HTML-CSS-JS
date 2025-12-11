@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="script.js" defer></script>
+    <title>Mario Run - Versão Original Melhorada</title>
+</head>
+<body>
+    <div class="game-container">
+        <!-- Tela de início -->
+        <div class="start-screen">
+            <div class="title">
+                <h1>SUPER MARIO RUN</h1>
+                <div class="mario-animation">
+                    <img src="mario.gif" alt="Mario">
+                </div>
+                <p class="instructions">Pressione <span class="key">ESPAÇO</span> para pular</p>
+                <p class="instructions">Colete moedas e evite os canos!</p>
+                <button class="start-btn" id="startBtn">
+                    <i class="fas fa-play"></i> INICIAR JOGO
+                </button>
+                <div class="game-stats">
+                    <p><i class="fas fa-trophy"></i> Seu Recorde: <span id="bestScore">0</span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Área do jogo -->
+        <div class="game-board" id="gameBoard">
+            <!-- Informações do jogo -->
+            <div class="hud">
+                <div class="score-display">
+                    <div class="hud-item">
+                        <i class="fas fa-star"></i>
+                        <span>Pontos: <span id="score">0</span></span>
+                    </div>
+                    <div class="hud-item">
+                        <i class="fas fa-coins"></i>
+                        <span>Moedas: <span id="coins">0</span></span>
+                    </div>
+                    <div class="hud-item">
+                        <i class="fas fa-heart"></i>
+                        <span>Vidas: <span id="lives">3</span></span>
+                    </div>
+                    <div class="hud-item">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Velocidade: <span id="speed">1.0</span>x</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Elementos do jogo -->
+            <img src="clouds.png" class="clouds">
+            <div class="background-elements"></div>
+            
+            <!-- Mario -->
+            <img src="mario.gif" class="mario" id="mario">
+            
+            <!-- Containers para elementos dinâmicos -->
+            <div class="obstacles-container"></div>
+            <div class="coins-container"></div>
+            <div class="particles-container"></div>
+            
+            <!-- Chão -->
+            <div class="ground"></div>
+
+            <!-- Tela de Pausa -->
+            <div class="pause-screen" id="pauseScreen">
+                <h2><i class="fas fa-pause"></i> JOGO PAUSADO</h2>
+                <p>Pressione P para continuar</p>
+            </div>
+        </div>
+
+        <!-- Tela de Game Over -->
+        <div class="game-over-screen" id="gameOverScreen">
+            <div class="game-over-content">
+                <div class="game-over-img-container">
+                    <img src="game-over.png" alt="Game Over" class="game-over-image">
+                </div>
+                
+                <h2><i class="fas fa-skull-crossbones"></i> GAME OVER!</h2>
+                
+                <div class="final-stats">
+                    <p><i class="fas fa-star"></i> Pontuação: <span id="finalScore">0</span></p>
+                    <p><i class="fas fa-coins"></i> Moedas: <span id="finalCoins">0</span></p>
+                    <p><i class="fas fa-trophy"></i> Recorde: <span id="finalBestScore">0</span></p>
+                    <p><i class="fas fa-clock"></i> Tempo: <span id="finalTime">0</span>s</p>
+                </div>
+                
+                <button class="restart-btn" id="restartBtn">
+                    <i class="fas fa-redo"></i> JOGAR NOVAMENTE
+                </button>
+                
+                <p class="hint">Pressione ESPAÇO ou clique no botão</p>
+            </div>
+        </div>
+
+        <!-- Controles -->
+        <div class="controls-info">
+            <p><strong>CONTROLES:</strong> <span class="key">ESPAÇO</span> = Pular | <span class="key">Seta ↓</span> = Agachar | <span class="key">P</span> = Pausar | <span class="key">R</span> = Reiniciar</p>
+        </div>
+    </div>
+
+    <!-- Sons -->
+    <audio id="jumpSound" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-retro-game-emergency-alarm-1000.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="coinSound" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-unlock-game-notification-253.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="hitSound" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-retro-arcade-game-hit-2187.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="gameOverSound" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-game-over-tetris-2047.mp3" type="audio/mpeg">
+    </audio>
+</body>
+</html>

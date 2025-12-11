@@ -1,0 +1,521 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow: hidden;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 1000px;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    border: 5px solid #e63946;
+    position: relative;
+}
+
+/* Tela inicial */
+.start-screen {
+    background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.9));
+    border-radius: 15px;
+    padding: 40px;
+    text-align: center;
+    animation: pulse-border 2s infinite;
+}
+
+@keyframes pulse-border {
+    0% { border: 3px solid #e63946; }
+    50% { border: 3px solid #f1faee; }
+    100% { border: 3px solid #e63946; }
+}
+
+.title h1 {
+    color: #f1faee;
+    font-size: 3.5rem;
+    text-shadow: 0 0 10px #e63946, 0 0 20px #e63946;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+    font-family: 'Courier New', monospace;
+}
+
+.mario-animation img {
+    width: 180px;
+    height: auto;
+    margin: 20px 0;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 0 10px #ffd166);
+    animation: mario-bounce 2s infinite;
+}
+
+@keyframes mario-bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.instructions {
+    color: #f1faee;
+    font-size: 1.3rem;
+    margin: 15px 0;
+    font-family: 'Courier New', monospace;
+}
+
+.key {
+    background: #e63946;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.start-btn {
+    background: linear-gradient(45deg, #e63946, #ff006e);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.5rem;
+    border-radius: 50px;
+    cursor: pointer;
+    margin: 30px 0;
+    transition: all 0.3s;
+    font-family: 'Courier New', monospace;
+    box-shadow: 0 5px 15px rgba(230, 57, 70, 0.4);
+}
+
+.start-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(230, 57, 70, 0.6);
+}
+
+.game-stats {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 20px;
+    backdrop-filter: blur(5px);
+}
+
+.game-stats p {
+    color: #ffd166;
+    font-size: 1.2rem;
+}
+
+/* Game Board */
+.game-board {
+    width: 100%;
+    height: 500px;
+    border-bottom: 20px solid rgb(35, 160, 35);
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(#87CEEB, #E0F6FF);
+    border-radius: 10px;
+    display: none;
+}
+
+/* Nuvens */
+.clouds {
+    width: 550px;
+    position: absolute;
+    top: 50px;
+    animation: clouds-animation 15s infinite linear;
+}
+
+@keyframes clouds-animation {
+    from {
+        right: -550px;
+    }
+    to {
+        right: 100%;
+    }
+}
+
+/* Mario */
+.mario {
+    width: 150px;
+    height: auto;
+    position: absolute;
+    bottom: 0;
+    left: 100px;
+    z-index: 10;
+    image-rendering: pixelated;
+    transition: all 0.3s ease-out;
+}
+
+/* Animação de pulo - CORREÇÃO: pulo longo e diagonal sem voltar */
+.jump {
+    animation: jump 800ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes jump {
+    0% {
+        bottom: 0;
+        left: 100px;
+        transform: translateX(0) translateY(0);
+    }
+    30% {
+        bottom: 150px;
+        left: 180px;
+        transform: translateX(80px) translateY(-150px);
+    }
+    50% {
+        bottom: 200px;
+        left: 220px;
+        transform: translateX(120px) translateY(-200px);
+    }
+    70% {
+        bottom: 150px;
+        left: 260px;
+        transform: translateX(160px) translateY(-150px);
+    }
+    100% {
+        bottom: 0;
+        left: 300px; /* Fica mais à frente após o pulo */
+        transform: translateX(200px) translateY(0);
+    }
+}
+
+/* Agachar */
+.crouch {
+    height: 100px;
+    bottom: 0 !important;
+    width: 150px;
+    left: 100px !important;
+}
+
+/* Pipe */
+.pipe {
+    position: absolute;
+    bottom: 0;
+    width: 80px;
+    height: auto;
+    right: -80px;
+    z-index: 5;
+    image-rendering: pixelated;
+}
+
+/* Tipos de pipes */
+.pipe.tall {
+    height: 100px;
+}
+
+.pipe.short {
+    height: 70px;
+}
+
+.pipe.very-tall {
+    height: 120px;
+}
+
+/* Moedas */
+.coin {
+    position: absolute;
+    width: 35px;
+    height: 35px;
+    background: radial-gradient(circle at 30% 30%, #ffd700, #ff9900);
+    border-radius: 50%;
+    box-shadow: 0 0 10px #ffd700;
+    animation: coin-spin 1s infinite linear;
+    z-index: 4;
+}
+
+@keyframes coin-spin {
+    0% { transform: rotateY(0); }
+    100% { transform: rotateY(360deg); }
+}
+
+/* HUD */
+.hud {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    z-index: 100;
+}
+
+.score-display {
+    display: flex;
+    gap: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 10px 20px;
+    border-radius: 10px;
+    backdrop-filter: blur(5px);
+}
+
+.hud-item {
+    color: white;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Courier New', monospace;
+}
+
+.hud-item i {
+    color: #ffd166;
+}
+
+/* Chão */
+.ground {
+    position: absolute;
+    bottom: -20px;
+    width: 100%;
+    height: 40px;
+    background: rgb(35, 160, 35);
+    background-image: 
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 40px,
+            rgba(0, 0, 0, 0.1) 40px,
+            rgba(0, 0, 0, 0.1) 80px
+        );
+    z-index: 1;
+}
+
+/* Tela de Pausa */
+.pause-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.9);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.pause-screen h2 {
+    color: #ffd166;
+    font-size: 3rem;
+}
+
+.pause-screen p {
+    color: white;
+    font-size: 1.5rem;
+    margin-top: 20px;
+}
+
+/* Tela de Game Over */
+.game-over-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.95);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.game-over-content {
+    background: rgba(0, 0, 0, 0.9);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    border: 3px solid #e63946;
+    animation: pulse-border 2s infinite;
+    max-width: 90%;
+}
+
+.game-over-screen h2 {
+    color: #e63946;
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.final-stats {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.final-stats p {
+    color: white;
+    font-size: 1.3rem;
+    margin: 10px 0;
+}
+
+.restart-btn {
+    background: linear-gradient(45deg, #2a9d8f, #1d3557);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.3rem;
+    border-radius: 25px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: all 0.3s;
+    font-family: 'Courier New', monospace;
+}
+
+.restart-btn:hover {
+    transform: scale(1.05);
+}
+
+.hint {
+    color: #aaa;
+    margin-top: 15px;
+    font-size: 0.9rem;
+}
+
+/* Imagem de Game Over */
+.game-over-image {
+    width: 300px;
+    height: auto;
+    margin-bottom: 30px;
+    animation: game-over-bounce 1s infinite alternate;
+    image-rendering: pixelated;
+}
+
+@keyframes game-over-bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-10px); }
+}
+
+.game-over-img-container {
+    margin: 20px 0;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 15px;
+}
+
+/* Animação do Mario quando morre */
+.mario-dead {
+    animation: mario-dead-animation 1s ease-out forwards;
+    transform-origin: bottom center;
+}
+
+@keyframes mario-dead-animation {
+    0% { 
+        transform: rotate(0deg) scale(1);
+        bottom: 0;
+        opacity: 1;
+    }
+    40% { 
+        transform: rotate(-15deg) scale(1.1);
+        bottom: 150px;
+        opacity: 1;
+    }
+    60% { 
+        transform: rotate(10deg) scale(0.95);
+        bottom: 100px;
+        opacity: 0.9;
+    }
+    100% { 
+        transform: rotate(0deg) scale(0.8);
+        bottom: 0;
+        opacity: 0;
+    }
+}
+
+/* Efeito de dano */
+.damage {
+    animation: damage-flash 0.5s;
+}
+
+@keyframes damage-flash {
+    0%, 100% { 
+        filter: brightness(1);
+        transform: scale(1);
+    }
+    25% { 
+        filter: brightness(1.5) drop-shadow(0 0 10px red);
+        transform: scale(1.1);
+    }
+    50% { 
+        filter: brightness(1);
+        transform: scale(0.9);
+    }
+    75% { 
+        filter: brightness(1.5) drop-shadow(0 0 10px red);
+        transform: scale(1.05);
+    }
+}
+
+/* Partículas */
+.coin-particle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #ffd700;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: coin-particle-float 1s ease-out forwards;
+    z-index: 20;
+}
+
+@keyframes coin-particle-float {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--tx, 0), var(--ty, -50px)) scale(0);
+        opacity: 0;
+    }
+}
+
+/* Controles */
+.controls-info {
+    text-align: center;
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    color: white;
+    font-family: 'Courier New', monospace;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .game-container {
+        padding: 10px;
+    }
+    
+    .game-board {
+        height: 400px;
+    }
+    
+    .mario {
+        width: 120px;
+        left: 50px;
+    }
+    
+    .pipe {
+        width: 70px;
+    }
+    
+    .title h1 {
+        font-size: 2.5rem;
+    }
+    
+    .game-over-image {
+        width: 250px;
+    }
+    
+    .score-display {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    
+    .game-over-content {
+        padding: 20px;
+        margin: 10px;
+    }
+}
